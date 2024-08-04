@@ -8,9 +8,9 @@ class Query
     public function __construct()
     {
         $servername = "localhost";
-        $username = "root";
+        $username = "your_username";
         $password = "";
-        $dbname = "Market";
+        $dbname = "database";
         $this->conn = new mysqli($servername, $username, $password, $dbname);
 
         if ($this->conn->connect_error) {
