@@ -45,6 +45,38 @@ class Database
         return $result;
     }
 
+    /**
+     * Run a prepared statement and return all rows.
+     * Example: $db->fetchPrepared("SELECT id FROM accounts WHERE email = ?", "s", $email)
+     */
+    public function fetchPrepared($sql, $types = "", ...$params)
+    {
+        $stmt = $this->conn->prepare($sql);
+        if ($types !== "") {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+        $stmt->close();
+        return $rows;
+    }
+
+    /**
+     * Run a prepared INSERT/UPDATE/DELETE and return the affected row count.
+     */
+    public function executePrepared($sql, $types = "", ...$params)
+    {
+        $stmt = $this->conn->prepare($sql);
+        if ($types !== "") {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $affected = $stmt->affected_rows;
+        $stmt->close();
+        return $affected;
+    }
+
     public function select($table, $columns = "*", $condition = "")
     {
         $sql = "SELECT $columns FROM $table $condition";
@@ -114,14 +146,24 @@ class Database
         return false;
     }
 
+    private function isAllowedImage($file_name, $tmp_name)
+    {
+        $extension = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
+        $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+        return in_array($extension, $allowed, true) && is_uploaded_file($tmp_name) && @getimagesize($tmp_name) !== false;
+    }
+
     function saveImagesToDatabase($files, $path, $productId)
     {
+        $productId = (int) $productId;
         if (is_array($files['tmp_name'])) {
             $uploaded_files = array();
             foreach ($files['tmp_name'] as $index => $tmp_name) {
                 $file_name = $files['name'][$index];
-                $file_info = pathinfo($file_name);
-                $file_extension = $file_info['extension'];
+                if ($files['error'][$index] !== UPLOAD_ERR_OK || !$this->isAllowedImage($file_name, $tmp_name)) {
+                    continue;
+                }
+                $file_extension = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
                 $new_file_name = md5($tmp_name . date("Y-m-d_H-i-s") . rand(1, 9999999) . $productId) . "." . $file_extension;
                 if (move_uploaded_file($tmp_name, $path . $new_file_name)) {
                     $uploaded_files[] = $new_file_name;
@@ -132,9 +174,11 @@ class Database
         } else {
             $file_name = $files['name'];
             $file_tmp = $files['tmp_name'];
+            if ($files['error'] !== UPLOAD_ERR_OK || !$this->isAllowedImage($file_name, $file_tmp)) {
+                return false;
+            }
 
-            $file_info = pathinfo($file_name);
-            $file_format = $file_info['extension'];
+            $file_format = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
 
             $new_file_name = md5($file_tmp . date("Y-m-d_H-i-s") . rand(1, 9999999) . $productId) . "." . $file_format;
 
@@ -150,9 +194,11 @@ class Database
     {
         $file_name = $file['name'];
         $file_tmp = $file['tmp_name'];
+        if ($file['error'] !== UPLOAD_ERR_OK || !$this->isAllowedImage($file_name, $file_tmp)) {
+            return false;
+        }
 
-        $file_info = pathinfo($file_name);
-        $file_format = $file_info['extension'];
+        $file_format = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
 
         $new_file_name = md5($file_tmp . date("Y-m-d_H-i-s")) . rand(1, 9999999) . "." . $file_format;
 
@@ -174,13 +220,13 @@ class Database
 
     public function getProduct($product_id)
     {
-        $result = $this->select('products', '*', 'WHERE id = ' . $product_id);
-        return $result[0];
+        $result = $this->select('products', '*', 'WHERE id = ' . (int) $product_id);
+        return $result[0] ?? null;
     }
 
     public function getProductImageID($product_id)
     {
-        $images = $this->select('product_images', 'id', 'WHERE product_id = ' . $product_id);
+        $images = $this->select('product_images', 'id', 'WHERE product_id = ' . (int) $product_id);
         $id = array();
         foreach ($images as $image) {
             $id[] = $image['id'];
@@ -191,9 +237,8 @@ class Database
 
     function getProductImage($id)
     {
-        global $query;
-        $result = $this->select('product_images', 'image_url', 'WHERE id = ' . $id);
-        return $result[0]['image_url'];
+        $result = $this->select('product_images', 'image_url', 'WHERE id = ' . (int) $id);
+        return $result[0]['image_url'] ?? '';
     }
 
     public function getCartItems($user_id)
@@ -222,7 +267,7 @@ class Database
 
     public function getProductImages($product_id)
     {
-        $sql = "SELECT image_url FROM product_images WHERE product_id = $product_id";
+        $sql = "SELECT image_url FROM product_images WHERE product_id = " . (int) $product_id;
         $result = $this->executeQuery($sql)->fetch_all(MYSQLI_ASSOC);
         $imageUrls = array();
         foreach ($result as $row) {

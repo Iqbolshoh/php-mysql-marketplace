@@ -1,18 +1,20 @@
 <?php include 'check.php';
 
 if (isset($_GET['product_id']) && isset($_SESSION['id'])) {
-    $productId = $_GET['product_id'];
-    $quantity = isset($_GET['quantity']) ? $_GET['quantity'] : 1;
+    $productId = (int) $_GET['product_id'];
+    $quantity = isset($_GET['quantity']) ? max(1, (int) $_GET['quantity']) : 1;
+    $userId = (int) $_SESSION['id'];
 
-    $userId = $_SESSION['id'];
+    $product = $query->fetchPrepared("SELECT id FROM products WHERE id = ?", "i", $productId);
+    $inCart = $query->fetchPrepared("SELECT id FROM cart WHERE product_id = ? AND user_id = ?", "ii", $productId, $userId);
 
-    $cartData = array(
-        'user_id' => $userId,
-        'product_id' => $productId,
-        'number_of_products' => $quantity
-    );
-
-    if (!isset($query->select('cart', "id", "WHERE product_id = $productId AND user_id = $userId ")[0]['id'])) {
-        $query->insert('cart', $cartData);
+    if ($product && !$inCart) {
+        $query->executePrepared(
+            "INSERT INTO cart (user_id, product_id, number_of_products) VALUES (?, ?, ?)",
+            "iii",
+            $userId,
+            $productId,
+            $quantity
+        );
     }
 }

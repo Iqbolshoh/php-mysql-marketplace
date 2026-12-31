@@ -77,7 +77,7 @@
                       <div class="custom-file">
                         <input type="file" class="custom-file-input" id="image" name="image[]" accept="image/*"
                           multiple>
-                        <label class="custom-file-label" for="image">Select images...</label>
+                        <label class="custom-file-label" for="image" id="fileLabel">Select images...</label>
                       </div>
                       <div class="form-group">
                         <label for="quantity">Quantity:</label>
@@ -98,8 +98,8 @@
     <?php include 'includes/footer.php'; ?>
   </div>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/adminlte.js"></script>
+  <script src="../src/js/jquery.min.js"></script>
+  <script src="../src/js/adminlte.js"></script>
   <script>
     function checkFilesCount() {
       let files = document.getElementById('image').files;

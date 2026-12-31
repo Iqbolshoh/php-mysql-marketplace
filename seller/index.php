@@ -106,7 +106,7 @@ $seller_id = $_SESSION['id'];
                 <div class="row">
                     <?php $seller_id = $_SESSION['id']; ?>
                     <?php
-                    $products = $query->select('products', "*", "WHERE seller_id = '$seller_id' ORDER BY added_to_site DESC");
+                    $products = $query->select('products', "*", "WHERE seller_id = " . (int) $seller_id . " ORDER BY added_to_site DESC");
                     foreach ($products as $product):
                         $productImages = $query->select('product_images', 'image_url', 'WHERE product_id=' . $product['id']);
                         $category_name = $query->select('categories', 'category_name', 'WHERE id=' . $product['category_id'])[0]['category_name'];
@@ -114,7 +114,7 @@ $seller_id = $_SESSION['id'];
                         <div class="col-lg-2 col-md-4 col-sm-6">
                             <div class="product__item">
                                 <div class="product__item__pic set-bg"
-                                    data-setbg="../src/images/products/<?php echo $productImages[0]['image_url']; ?>">
+                                    data-setbg="../src/images/products/<?php echo $productImages[0]['image_url'] ?? ''; ?>">
                                     <ul class="product__item__pic__hover" style="height: 20px;">
                                         <li><a href="#" onclick="delete_product(<?php echo $product['id']; ?>)"><i
                                                     class="fa fa-trash"></i></a></li>

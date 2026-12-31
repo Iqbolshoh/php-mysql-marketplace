@@ -1,13 +1,14 @@
 <?php include 'check.php'; ?>
 
 <?php
-$product_id = $query->validate($_GET['product_id']);
-if (!is_numeric($product_id) or $query->select('products', 'id', 'where id = ' . $product_id)[0]['id'] !== $product_id) {
+$product_id = $_GET['product_id'] ?? '';
+$product = ctype_digit((string) $product_id) ? $query->getProduct((int) $product_id) : null;
+if (!$product) {
     header("Location: ./");
     exit;
 }
 
-$product = $query->getProduct($product_id);
+$product_id = (int) $product_id;
 ?>
 
 <!DOCTYPE html>
@@ -44,7 +45,7 @@ $product = $query->getProduct($product_id);
                         <div class="product__details__pic__item">
                             <?php
                             $arr = $query->getProductImageID($product_id);
-                            echo '<img " class="product__details__pic__item--large" src="' . "./src/images/products/" . $query->getProductImage($arr[0]) . '" alt="">';
+                            echo '<img class="product__details__pic__item--large" src="' . "./src/images/products/" . $query->getProductImage($arr[0] ?? 0) . '" alt="">';
                             ?>
                         </div>
                         <div class="product__details__pic__slider owl-carousel">
@@ -89,7 +90,7 @@ $product = $query->getProduct($product_id);
 
                         <ul>
                             <li><b>Category</b>
-                                <span><?php echo $query->select('categories', 'category_name', 'WHERE id=' . $product['category_id'])[0]['category_name'] ?></span>
+                                <span><?php echo $query->select('categories', 'category_name', 'WHERE id=' . (int) $product['category_id'])[0]['category_name'] ?? '' ?></span>
                             </li>
                             <li><b>Rating</b> <span><?php echo $product['rating']; ?></span></li>
                             <li><b>Quantity</b> <span><?php echo $product['quantity']; ?></span></li>
@@ -121,7 +122,7 @@ $product = $query->getProduct($product_id);
                     $price_current = $product['price_current'];
                     $price_old = $product['price_old'];
                     $product_id = $product['id'];
-                    $image = $query->select('product_images', 'image_url', "where product_id = '$product_id'")[0]['image_url'];
+                    $image = $query->select('product_images', 'image_url', "where product_id = " . (int) $product_id)[0]['image_url'] ?? '';
                 ?>
                     <div class="col-lg-3 col-md-4 col-sm-6">
                         <div class="product__discount__item">

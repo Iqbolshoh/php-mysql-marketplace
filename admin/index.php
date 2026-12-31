@@ -47,7 +47,7 @@
                                     <i class="ion ion-bag"></i>
 
                                 </div>
-                                <a href="./sellers.php" class="small-box-footer">More info <i
+                                <a href="./" class="small-box-footer">More info <i
                                         class="fas fa-arrow-circle-right"></i></a>
                             </div>
                         </div>
@@ -191,7 +191,7 @@
 
     <script>
         function changeStatus(userId, newStatus) {
-            window.location.href = "change_status.php?userId=" + userId + "&newStatus=" + newStatus + "&userrole=user";
+            window.location.href = "change_status.php?userId=" + userId + "&newStatus=" + newStatus + "&userrole=seller";
         }
     </script>
 

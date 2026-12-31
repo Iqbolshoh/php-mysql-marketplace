@@ -1,21 +1,15 @@
 <?php include 'check.php';
 
-if ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['userId']) && isset($_GET['newStatus']) && isset($_GET['userrole'])) {
-    $userId = $_GET['userId'];
-    $newStatus = $_GET['newStatus'];
-    $query->update('accounts', ['status' => $newStatus], "where id = '$userId'");
+$redirect = (($_GET['userrole'] ?? '') === 'seller') ? './' : './users.php';
 
-    if ($_GET['userrole'] == 'seller') {
-        header("Location: ./");
-        exit;
-    } else {
-        header("Location: ./users.php");
+if (isset($_GET['userId'], $_GET['newStatus'])) {
+    $userId = (int) $_GET['userId'];
+    $newStatus = $_GET['newStatus'];
+
+    if (in_array($newStatus, ['active', 'blocked'], true) && $userId !== (int) $_SESSION['id']) {
+        $query->executePrepared("UPDATE accounts SET status = ? WHERE id = ? AND role <> 'admin'", "si", $newStatus, $userId);
     }
 }
 
-if ($_GET['userrole'] == 'seller') {
-    header("Location: ./");
-    exit;
-} else {
-    header("Location: ./users.php");
-}
+header("Location: " . $redirect);
+exit;
