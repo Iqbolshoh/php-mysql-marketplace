@@ -13,7 +13,7 @@ $seller_id = $_SESSION['id'];
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="../favicon.ico">
-    <title>AdminLTE 3 | My Products</title>
+    <title>My Products | PHP MySQL Marketplace Seller</title>
     <?php include 'includes/css.php'; ?>
     <link rel="stylesheet" href="../src/css/card.css" type="text/css">
 </head>

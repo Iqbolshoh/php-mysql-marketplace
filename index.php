@@ -5,12 +5,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Ogani Template">
-    <meta name="keywords" content="Ogani, unica, creative, html">
+    <meta name="description" content="PHP MySQL Marketplace - an online store with user, seller and admin roles">
+    <meta name="keywords" content="php, mysql, marketplace, online shop">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="icon" href="./favicon.ico">
-    <title>iMarket | Home</title>
+    <title>Home | PHP MySQL Marketplace</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/css/bootstrap.min.css" type="text/css">
     <link rel="stylesheet" href="./src/css/font-awesome.min.css" type="text/css">
