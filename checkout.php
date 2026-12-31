@@ -16,7 +16,7 @@ $price_current_Sum = 0;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout</title>
+    <title>Checkout | PHP MySQL Marketplace</title>
     <style>
         body {
             font-family: 'Arial', sans-serif;

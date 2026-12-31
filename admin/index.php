@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <link rel="icon" href="../favicon.ico">
-    <title>AdminLTE 3 | Sellers</title>
+    <title>Sellers | PHP MySQL Marketplace Admin</title>
     <?php include 'includes/css.php'; ?>
 </head>
 

@@ -22,7 +22,7 @@ if (!isset($_SESSION['loggedin']) or $_SESSION['loggedin'] !== true) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blocked Page</title>
+    <title>Access Denied | PHP MySQL Marketplace</title>
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./src/css/blocked_page.css">
 </head>
