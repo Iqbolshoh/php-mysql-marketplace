@@ -6,8 +6,8 @@ $user_id = $_SESSION['id'];
 $user = $query->executeQuery("SELECT * FROM accounts WHERE id = $user_id")->fetch_assoc();
 $cart = $query->executeQuery("SELECT * FROM cart WHERE user_id = $user_id");
 
-$price_old_Sum = 0;
-$price_current_Sum = 0;
+$oldPriceTotal = 0;
+$currentPriceTotal = 0;
 ?>
 
 <!DOCTYPE html>
@@ -253,8 +253,8 @@ $price_current_Sum = 0;
                         $price_old = $product['price_old'];
                         $price_current = $product['price_current'];
 
-                        $price_old_Sum += $price_old * $item['number_of_products'];
-                        $price_current_Sum += $price_current * $item['number_of_products'];
+                        $oldPriceTotal += $price_old * $item['number_of_products'];
+                        $currentPriceTotal += $price_current * $item['number_of_products'];
                         ?>
                         <tr>
                             <td><?= $index + 1 ?></td>
@@ -284,8 +284,8 @@ $price_current_Sum = 0;
         </div>
 
         <div class="total">
-            <p>Total (Old Price): <span><del>$<?= number_format($price_old_Sum, 2); ?></del></span></p>
-            <p>Total (Current Price): <span style="color: #7fad39">$<?= number_format($price_current_Sum, 2); ?></span>
+            <p>Total (Old Price): <span><del>$<?= number_format($oldPriceTotal, 2); ?></del></span></p>
+            <p>Total (Current Price): <span style="color: #7fad39">$<?= number_format($currentPriceTotal, 2); ?></span>
             </p>
         </div>
     </div>

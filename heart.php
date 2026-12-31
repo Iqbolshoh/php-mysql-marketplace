@@ -1,5 +1,5 @@
 <?php include 'check.php';
-$cartItemsHeart = $query->getWishes($_SESSION['id']);
+$wishlistItems = $query->getWishlistItems($_SESSION['id']);
 ?>
 
 <!DOCTYPE html>
@@ -64,7 +64,7 @@ $cartItemsHeart = $query->getWishes($_SESSION['id']);
             <div class="row">
                 <div class="col-lg-12">
                     <?php
-                    if (!empty($cartItemsHeart)) {
+                    if (!empty($wishlistItems)) {
                         ?>
                         <div class="shoping__cart__table">
                             <table>
@@ -76,7 +76,7 @@ $cartItemsHeart = $query->getWishes($_SESSION['id']);
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach ($cartItemsHeart as $item) { ?>
+                                    <?php foreach ($wishlistItems as $item) { ?>
                                         <tr>
                                             <td class="shoping__cart__item">
                                                 <div class="product-image">
@@ -98,7 +98,7 @@ $cartItemsHeart = $query->getWishes($_SESSION['id']);
                                                         <i class="fas fa-cart-plus"></i>
                                                     </span>
 
-                                                    <span onclick="removeCartItem(<?php echo $item['product_id']; ?>)"
+                                                    <span onclick="removeWishlistItem(<?php echo $item['product_id']; ?>)"
                                                         style="cursor: pointer;">
                                                         <i class="fas fa-trash-alt"></i>
                                                     </span>
@@ -139,7 +139,7 @@ $cartItemsHeart = $query->getWishes($_SESSION['id']);
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        function removeCartItem(itemId) {
+        function removeWishlistItem(itemId) {
             Swal.fire({
                 title: 'Are you sure you want to remove this product from the list?',
                 icon: 'warning',
