@@ -1,184 +1,212 @@
-# 🛒 PHP MySQL Marketplace  
+# 🛒 PHP MySQL Marketplace
 
-This is an **online marketplace platform** built using **PHP and MySQL**, where users can **buy and sell products** with ease. The project demonstrates the use of **PHP for server-side scripting** and **MySQL for database management**.  
+![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-5.7+-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-4-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![jQuery](https://img.shields.io/badge/jQuery-3-0769AD?style=flat-square&logo=jquery&logoColor=white)
+![AdminLTE](https://img.shields.io/badge/AdminLTE-3-3C8DBC?style=flat-square)
+![No Composer](https://img.shields.io/badge/composer-not_needed-lightgrey?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-![🛍 Marketplace Banner](./src/images/banner.png?raw=true)
+**PHP MySQL Marketplace** is a multi-role **online store** written in plain **PHP** and **MySQL**. Customers browse products by category, open a product page with a photo gallery, keep a **wishlist** and a **shopping cart** and see a **checkout summary**. **Sellers** get their own AdminLTE panel to publish products with up to 7 photos and remove them. The **admin** sees store statistics and can **block or unblock** any seller or customer. There is no framework, no Composer and no build step: import one `.sql` file and run it.
 
----
+![Home page](./screenshots/home.jpg)
 
-## 🎯 **Features**  
+## 📑 Table of Contents
 
-✅ **🔐 User Registration & Login** – Users can create accounts, log in, and manage their profiles  
-✅ **🛍 Product Listings** – Sellers can list products with price, description, and images  
-✅ **🔎 Search & Filters** – Users can search for products and filter them based on various criteria  
-✅ **🛒 Shopping Cart** – Users can add products to their cart and proceed to checkout  
-✅ **📦 Order Management** – Admins can manage orders and update order statuses  
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Demo Accounts](#-demo-accounts)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Database](#-database)
+- [Tech Stack](#-tech-stack)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Connect with Me](#-connect-with-me)
 
----
+## ✨ Features
 
-## 🔑 **Login Page** 
-![🔑 Login Roles](./src/images/roles.png?raw=true)
+### 🛍 Customer storefront
+- 🏠 **Home page** with category carousels, a full product grid, a price range and the live product count.
+- 🗂 **Categories**: Phone, Tablet, Computer and Television, seeded with 42 real products and 200+ photos.
+- 🔎 **Product page** with a photo gallery, old vs current price, description, stock, rating, sales count and related products.
+- ❤️ **Wishlist**: save products, move them to the cart or remove them.
+- 🛒 **Shopping cart**: change quantities in place, remove items after a confirmation dialog, header badges and a running total.
+- 🧾 **Checkout summary** with the customer's details and old/current price totals.
+- 📱 **Responsive** layout with a slide-in mobile menu.
 
-- **🖥 Admin Login:** `iqbolshoh`  
-- **👤 Seller Login:** `user`  
-- **👤 User Login:** `user`  
-- **🔑 Password:** `IQBOLSHOH`  
+### 🏪 Seller panel
+- 📦 **My Products** grid with quick view and delete.
+- ➕ **Add Product** form: name, category, old and current price, description, quantity and up to **7 images**.
+- 🖼 Uploads must be real images (jpg, png, gif, webp) and get random file names.
 
----
+### 🛡 Admin panel
+- 📊 **Dashboard counters**: sellers, customers, categories and products.
+- 🚫 **Block / unblock** sellers and customers in one click; blocked accounts land on an "Access Denied" page.
 
-## 👥 **User Roles**  
-### 🏆 **Admin**  
-![⚙ Admin Panel](./src/images/admin.png?raw=true)
-- 🔹 Manages the entire marketplace  
-- 🔹 Can view and manage all users and their products  
-- 🔹 Can update or delete any listings  
-- 🔹 Oversees order management and resolves issues  
-- 🔹 Can **block** users if needed  
+### 🔐 Accounts and security
+- 👤 **Sign up** as a customer or a seller, with live "already taken" checks for username, email and phone.
+- 🔑 **Log in** with role-based redirects (admin → `/admin/`, seller → `/seller/`, customer → `/`) and a logout confirmation.
+- 🧱 **Prepared statements** for every query built from user input, a role whitelist on sign-up and a fresh session id on login.
 
-### 🛒 **Seller**  
-![🛍 Seller Panel](./src/images/seller.png?raw=true)
-- 🔹 Can **list** products for sale and manage their listings  
-- 🔹 Can view and update their **orders**  
-- 🔹 Manages their **profile and product details**  
+## 📸 Screenshots
 
-### 👤 **User (Customer)**  
-![🛍 User Panel](./src/images/user.png?raw=true)
-- 🔹 Can **browse products**, add them to the cart, and **purchase**  
-- 🔹 Can create and manage their **profile**  
-- 🔹 Can view **order history** and track orders  
+### 🛍 Storefront
 
----
+| Home | Product grid |
+| :---: | :---: |
+| ![Home](./screenshots/home.jpg) | ![Product grid](./screenshots/home-products.jpg) |
+| **Category page** | **Product page** |
+| ![Category](./screenshots/category.jpg) | ![Product](./screenshots/product.jpg) |
+| **Related products** | **Added to cart** |
+| ![Related products](./screenshots/related-products.jpg) | ![Added to cart](./screenshots/add-to-cart.jpg) |
+| **Shopping cart** | **Remove from cart** |
+| ![Cart](./screenshots/cart.jpg) | ![Remove from cart](./screenshots/remove-from-cart.jpg) |
+| **Wishlist** | **Checkout summary** |
+| ![Wishlist](./screenshots/wishlist.jpg) | ![Checkout](./screenshots/checkout.jpg) |
+| **Log in** | **Sign up** |
+| ![Login](./screenshots/login.jpg) | ![Sign up](./screenshots/signup.jpg) |
+| **Logout confirmation** | |
+| ![Logout](./screenshots/logout.jpg) | |
 
-## ⚡ **Installation Guide**  
+### 🏪 Seller and 🛡 Admin panels
 
-To set up the **PHP-MySQL Marketplace**, follow these steps:  
+| Seller: my products | Seller: add product |
+| :---: | :---: |
+| ![Seller products](./screenshots/seller-products.jpg) | ![Add product](./screenshots/seller-add-product.jpg) |
+| **Seller: product view** | **Admin: sellers** |
+| ![Seller product](./screenshots/seller-product.jpg) | ![Admin sellers](./screenshots/admin-sellers.jpg) |
+| **Admin: customers** | |
+| ![Admin users](./screenshots/admin-users.jpg) | |
 
-### 1️⃣ **Clone the Repository**  
+### 📱 Mobile
+
+| Login | Home | Menu | Product |
+| :---: | :---: | :---: | :---: |
+| ![Mobile login](./screenshots/mobile-login.jpg) | ![Mobile home](./screenshots/mobile-home.jpg) | ![Mobile menu](./screenshots/mobile-menu.jpg) | ![Mobile product](./screenshots/mobile-product.jpg) |
+| **Cart** | **Checkout** | **Seller panel** | |
+| ![Mobile cart](./screenshots/mobile-cart.jpg) | ![Mobile checkout](./screenshots/mobile-checkout.jpg) | ![Mobile seller](./screenshots/mobile-seller.jpg) | |
+
+## 🔑 Demo Accounts
+
+Every seeded account uses the password **`IQBOLSHOH`**.
+
+| Role | Username | Opens |
+| --- | --- | --- |
+| 🛡 Admin | `Iqbolshoh` | `/admin/` |
+| 🏪 Seller | `seller` | `/seller/` |
+| 🛍 Customer | `user` or `userAKA` | `/` |
+
+## 🚀 Getting Started
+
+### ✅ Requirements
+- **PHP 7.4 or newer** (tested on PHP 8.5) with the `mysqli` extension
+- **MySQL 5.7+** or **MariaDB 10.3+**
+- Any web server: Apache, Nginx, XAMPP/OpenServer or PHP's built-in server
+
+### 1️⃣ Clone the repository
 ```bash
 git clone https://github.com/Iqbolshoh/php-mysql-marketplace.git
-```
-
-### 2️⃣ **Navigate to the Project Directory**  
-```bash
 cd php-mysql-marketplace
 ```
 
-### 3️⃣ **Set Up the Database**  
-- **Create a new MySQL database**:  
-  ```sql
-  CREATE DATABASE marketplace;
-  ```
-- **Import the database schema**:  
-  ```bash
-  mysql -u yourusername -p marketplace < db/database.sql
-  ```
+### 2️⃣ Import the database
+`database.sql` creates the `marketplace` database (utf8mb4), all tables and the demo data:
+```bash
+mysql -u root -p < database.sql
+```
 
-### 4️⃣ **Configure Database Connection**  
-- Open the **`config.php`** file in the root directory  
-- Update the database credentials:  
-  ```php
-  <?php
+### 3️⃣ Configure the connection
+Open `config.php` and set your credentials in the `Database` constructor:
+```php
+$servername = "localhost";
+$username = "root";
+$password = "";          // your MySQL password
+$dbname = "marketplace";
+```
 
-  public function __construct() {
-      $servername = "localhost";
-      $username = "your_username";
-      $password = "";
-      $dbname = "marketplace";
+### 4️⃣ Run it
+```bash
+php -S localhost:8000
+```
+Open <http://localhost:8000/login/> and sign in with one of the [demo accounts](#-demo-accounts). With Apache or XAMPP, put the folder in your web root and open `http://localhost/php-mysql-marketplace/`.
 
-      $this->conn = new mysqli($servername, $username, $password, $dbname);
+> 📂 The web server needs write access to `src/images/products/` so sellers can upload photos.
 
-      if ($this->conn->connect_error) {
-          die("Connection failed: " . $this->conn->connect_error);
-      }
-  }
-  ```
-- **Ensure you have a `Database` class** in the `config.php` file  
+## 🗂 Project Structure
 
-### 5️⃣ **Run the Application**  
-- Deploy on a **PHP-compatible server** (Apache, Nginx, or XAMPP)  
-- Open your browser and access:  
-  ```
-  http://localhost/php-mysql-marketplace
-  ```
+```text
+php-mysql-marketplace/
+├── index.php              # Home: category carousels + product grid
+├── category.php           # Products of one category
+├── shop-details.php       # Product page with gallery and related products
+├── shoping-cart.php       # Shopping cart
+├── heart.php              # Wishlist
+├── checkout.php           # Checkout summary
+├── add_to_cart.php        # AJAX: add to cart
+├── update-cart.php        # AJAX: change quantity
+├── remove_cart.php        # AJAX: remove from cart
+├── add_to_wishlist.php    # AJAX: add to wishlist
+├── remove_heart.php       # AJAX: remove from wishlist
+├── blocked_page.php       # Shown to blocked accounts
+├── check.php              # Customer guard (login, status, role)
+├── config.php             # Database class: connection + query helpers
+├── database.sql           # Schema + demo data
+├── includes/              # Storefront header and footer
+├── login/  signup/  logout/
+├── admin/                 # Admin panel: sellers, customers, block/unblock
+├── seller/                # Seller panel: my products, add/delete product
+├── screenshots/           # README screenshots
+└── src/                   # CSS, JS, images and product photos
+```
 
----
+## 🗄 Database
 
+| Table | Purpose |
+| --- | --- |
+| `accounts` | Admins, sellers and customers: name, phone, email, username, password hash, role, status |
+| `categories` | Product categories |
+| `products` | Name, category, seller, old/current price, description, rating, quantity |
+| `product_images` | Photo file names per product |
+| `cart` | Cart lines: user, product, quantity |
+| `wishes` | Wishlist entries: user, product |
 
-## 🖥 Technologies Used
-![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-%23563D7C.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black)
-![jQuery](https://img.shields.io/badge/jQuery-%230e76a8.svg?style=for-the-badge&logo=jquery&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
+## 🛠 Tech Stack
 
-## 📜 License
-This project is open-source and available under the **MIT License**.
+- 🐘 **PHP** (no framework) with **mysqli** prepared statements
+- 🐬 **MySQL / MariaDB**
+- 🎨 **Bootstrap 4**, the **Ogani** storefront theme and **AdminLTE 3** for the panels
+- ⚡ **jQuery**, Owl Carousel, jQuery UI, DataTables and **SweetAlert2**
 
-## 🤝 Contributing  
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+## 🤝 Contributing
 
-## 📬 Connect with Me  
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+Contributions are welcome! Some ideas:
+- 🔎 Make the search box and the price range actually filter products
+- 📦 Turn checkout into real orders with an order history
+- ✏️ Let sellers edit their products
+- 🔒 Move password hashing to `password_hash()` with a migration for old hashes
+
+Fork the repo, create a branch, commit your change and open a pull request.
+
+## 📄 License
+
+This project is released under the [MIT License](./LICENSE).
+
+## 📬 Connect with Me
+
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>

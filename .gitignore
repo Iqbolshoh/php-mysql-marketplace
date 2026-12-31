@@ -1,0 +1,14 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local environment overrides
+.env
+config.local.php
+
+# Logs
+*.log
+error_log
