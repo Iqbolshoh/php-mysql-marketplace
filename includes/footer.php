@@ -8,8 +8,8 @@
                     </div>
                     <ul>
                         <li>Address: Samarkand</li>
-                        <li>Phone: +998 (99) 779 99 33</li>
-                        <li>Email: iilhomjonov777@gmail.com</li>
+                        <li>Phone: <a href="tel:+998997799333">+998 99 779 93 33</a></li>
+                        <li>Email: <a href="mailto:iilhomjonov777@gmail.com">iilhomjonov777@gmail.com</a></li>
                     </ul>
                 </div>
             </div>
@@ -39,10 +39,10 @@
                     <link rel="stylesheet"
                         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
                     <div class="footer__widget__social">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/iqbolshoh_777/"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.x.com/iqbolshoh_777/"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://t.me/+998997799333" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="https://instagram.com/iqbolshoh.dev" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/iqbolshoh_dev" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@iqbolshoh_dev" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
             </div>

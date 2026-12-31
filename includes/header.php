@@ -57,10 +57,10 @@ function countTable($table)
     </nav>
     <div id="mobile-menu-wrap"></div>
     <div class="header__top__right__social">
-        <a href="#"><i class="fa fa-facebook"></i></a>
-        <a href="#"><i class="fa fa-twitter"></i></a>
-        <a href="#"><i class="fa fa-linkedin"></i></a>
-        <a href="#"><i class="fa fa-pinterest-p"></i></a>
+        <a href="https://t.me/+998997799333" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa fa-telegram"></i></a>
+        <a href="https://instagram.com/iqbolshoh.dev" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+        <a href="https://linkedin.com/in/iqbolshoh" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+        <a href="https://github.com/iqbolshoh" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
     </div>
     <div class="humberger__menu__contact">
         <ul>
@@ -85,10 +85,10 @@ function countTable($table)
                 <div class="col-lg-6">
                     <div class="header__top__right">
                         <div class="header__top__right__social">
-                            <a href="#"><i class="fa fa-facebook"></i></a>
-                            <a href="#"><i class="fa fa-twitter"></i></a>
-                            <a href="#"><i class="fa fa-linkedin"></i></a>
-                            <a href="#"><i class="fa fa-pinterest-p"></i></a>
+                            <a href="https://t.me/+998997799333" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa fa-telegram"></i></a>
+                            <a href="https://instagram.com/iqbolshoh.dev" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="https://linkedin.com/in/iqbolshoh" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                            <a href="https://github.com/iqbolshoh" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
                         </div>
                         <div class="header__top__right__auth">
                             <?php if ($_SESSION['loggedin']): ?>
@@ -198,7 +198,7 @@ function countTable($table)
                             <i class="fa fa-phone"></i>
                         </div>
                         <div class="hero__search__phone__text">
-                            <h5>+998 (99) 779 99 33</h5>
+                            <h5><a href="tel:+998997799333" style="color: inherit">+998 99 779 93 33</a></h5>
                             <span>support 24/7</span>
                         </div>
                     </div>
