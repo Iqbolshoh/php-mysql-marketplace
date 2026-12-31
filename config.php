@@ -231,7 +231,7 @@ class Database
         return $imageUrls;
     }
 
-    public function getWishes($user_id)
+    public function getWishlistItems($user_id)
     {
         $sql = "SELECT 
         p.name,

@@ -157,7 +157,7 @@ if (isset($_POST['submit'])) {
 
             <div class="form-group">
                 <label for="number">Number</label>
-                <input type="phone" name="number" placeholder="Tell: +998991234567" required maxlength="20">
+                <input type="phone" name="number" placeholder="Phone: +998991234567" required maxlength="20">
                 <p class="error-message" id="number-error"></p>
             </div>
 

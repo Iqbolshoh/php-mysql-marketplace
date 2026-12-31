@@ -1,4 +1,4 @@
-<?php function active($Page, $Menu)
+<?php function active($page, $menu)
 { ?>
 
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
@@ -21,8 +21,8 @@
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-                    <li class="nav-item has-treeview <?php echo ($Page === 'users') ? 'menu-open' : ''; ?>">
-                        <a href="#" class="nav-link <?php echo ($Page === 'users') ? 'active' : ''; ?>">
+                    <li class="nav-item has-treeview <?php echo ($page === 'users') ? 'menu-open' : ''; ?>">
+                        <a href="#" class="nav-link <?php echo ($page === 'users') ? 'active' : ''; ?>">
                             <i class="nav-icon fas fa-table"></i>
                             <p>
                                 Users
@@ -31,7 +31,7 @@
                         </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
-                                <a href="./" class="nav-link <?php echo ($Menu === 'sellers') ? 'active' : ''; ?>">
+                                <a href="./" class="nav-link <?php echo ($menu === 'sellers') ? 'active' : ''; ?>">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>Seller</p>
                                 </a>
@@ -39,7 +39,7 @@
                         </ul>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
-                                <a href="users.php" class="nav-link <?php echo ($Menu === 'users') ? 'active' : ''; ?>">
+                                <a href="users.php" class="nav-link <?php echo ($menu === 'users') ? 'active' : ''; ?>">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>Users</p>
                                 </a>
@@ -48,7 +48,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a onclick="logout()" class="nav-link <?php echo ($Menu === 'logout') ? 'active' : ''; ?>">
+                        <a onclick="logout()" class="nav-link <?php echo ($menu === 'logout') ? 'active' : ''; ?>">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Logout</p>
                         </a>

@@ -1,5 +1,5 @@
 <?php
-function active($Page, $Menu)
+function active($page, $menu)
 { ?>
 
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
@@ -22,8 +22,8 @@ function active($Page, $Menu)
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-                    <li class="nav-item has-treeview <?php echo ($Page === 'product') ? 'menu-open' : ''; ?>">
-                        <a href="#" class="nav-link <?php echo ($Page === 'product') ? 'active' : ''; ?>">
+                    <li class="nav-item has-treeview <?php echo ($page === 'product') ? 'menu-open' : ''; ?>">
+                        <a href="#" class="nav-link <?php echo ($page === 'product') ? 'active' : ''; ?>">
                             <i class="nav-icon fas fa-shopping-cart"></i>
                             <p>
                                 Product
@@ -32,7 +32,7 @@ function active($Page, $Menu)
                         </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
-                                <a href="./" class="nav-link <?php echo ($Menu === 'products') ? 'active' : ''; ?>">
+                                <a href="./" class="nav-link <?php echo ($menu === 'products') ? 'active' : ''; ?>">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>My Products</p>
                                 </a>
@@ -41,7 +41,7 @@ function active($Page, $Menu)
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a href="./addproduct.php"
-                                    class="nav-link <?php echo ($Menu === 'addproduct') ? 'active' : ''; ?>">
+                                    class="nav-link <?php echo ($menu === 'addproduct') ? 'active' : ''; ?>">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>Add Product</p>
                                 </a>
@@ -50,7 +50,7 @@ function active($Page, $Menu)
                     </li>
 
                     <li class="nav-item">
-                        <a onclick="logout()" class="nav-link <?php echo ($Menu === 'users') ? 'active' : ''; ?>">
+                        <a onclick="logout()" class="nav-link <?php echo ($menu === 'users') ? 'active' : ''; ?>">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Logout</p>
                         </a>
