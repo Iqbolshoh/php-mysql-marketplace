@@ -10,76 +10,55 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
         exit;
     } else if ($_SESSION['role'] == 'seller') {
         header("Location: ../seller/");
+        exit;
     } else {
         header("Location: ../");
         exit;
     }
 }
 
-if (isset($_COOKIE['username']) && isset($_COOKIE['session_token'])) {
-
-    if (session_id() !== $_COOKIE['session_token']) {
-        session_write_close();
-        session_id($_COOKIE['session_token']);
-        session_start();
-    }
-
-    $username = $_COOKIE['username'];
-
-    $result = $query->select('accounts', 'id, role', "WHERE username = '$username'");
-
-    if (!empty($result)) {
-        $user = $result[0];
-
-        $_SESSION['loggedin'] = true;
-        $_SESSION['username'] = $_COOKIE['username'];
-        $_SESSION['id'] = $user['id'];
-        $_SESSION['role'] = $user['role'];
-
-        if ($user['role'] == 'admin') {
-            header("Location: ../admin/");
-            exit;
-        } else if ($user['role'] == 'seller') {
-            header("Location: ../seller/");
-        } else {
-            header("Location: ../");
-            exit;
-        }
-    }
-}
-
 $msg = [];
 
 if (isset($_POST['submit'])) {
-    $name = $_POST['name'];
-    $number = $_POST['number'];
-    $role = $_POST['role'];
-    $email = $_POST['email'];
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    $name = trim((string) ($_POST['name'] ?? ''));
+    $number = trim((string) ($_POST['number'] ?? ''));
+    $role = trim((string) ($_POST['role'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
+    $username = trim((string) ($_POST['username'] ?? ''));
+    $password = (string) ($_POST['password'] ?? '');
 
-    $existingUser = $query->executeQuery("SELECT * FROM accounts WHERE username='$username' OR email='$email' OR number='$number'");
+    $existingUser = $query->fetchPrepared(
+        "SELECT id FROM accounts WHERE username = ? OR email = ? OR number = ?",
+        "sss",
+        $username,
+        $email,
+        $number
+    );
 
-    if ($existingUser->num_rows > 0) {
+    if (!in_array($role, ['user', 'seller'], true) || !preg_match('/^[a-zA-Z0-9_]+$/', $username)) {
+        $msg = [
+            "title" => "Error!",
+            "text" => "Please choose a valid role and a username with letters, numbers and underscores only."
+        ];
+    } elseif ($existingUser) {
         $msg = [
             "title" => "Error!",
             "text" => "Username, email, or phone number already exists."
         ];
     } else {
         $result = $query->registerUser($name, $number, $email, $username, $password, $role);
-        $userData = $query->executeQuery("SELECT * FROM accounts WHERE username='$username'")->fetch_assoc();
+        $userData = $query->fetchPrepared("SELECT * FROM accounts WHERE username = ?", "s", $username)[0] ?? null;
 
         if (!empty($result) && !empty($userData) && isset($userData['id'])) {
+            session_regenerate_id(true);
             $_SESSION['loggedin'] = true;
             $_SESSION['id'] = $userData['id'];
-            $_SESSION['name'] = $name;
-            $_SESSION['number'] = $number;
-            $_SESSION['email'] = $email;
-            $_SESSION['username'] = $username;
-            $_SESSION['role'] = $role;
+            $_SESSION['name'] = $userData['name'];
+            $_SESSION['number'] = $userData['number'];
+            $_SESSION['email'] = $userData['email'];
+            $_SESSION['username'] = $userData['username'];
+            $_SESSION['role'] = $userData['role'];
 
-            setcookie('username', $username, time() + (86400 * 30), "/", "", true, true);
-            setcookie('session_token',  session_id(), time() + (86400 * 30), "/", "", true, true);
 
             $msg = [
                 "title" => "Success!",
@@ -87,11 +66,9 @@ if (isset($_POST['submit'])) {
                 "icon" => "success"
             ];
 
-            if ($user[0]['role'] == 'admin') {
-                header("Location: ../admin/");
-                exit;
-            } else if ($user[0]['role'] == 'seller') {
+            if ($userData['role'] == 'seller') {
                 header("Location: ../seller/");
+                exit;
             } else {
                 header("Location: ../");
                 exit;

@@ -1,13 +1,14 @@
 <?php
 include 'check.php';
 
-$product_id = $query->validate($_GET['product_id']);
-if (!is_numeric($product_id) or $query->select('products', 'id', 'where id = ' . $product_id)[0]['id'] !== $product_id) {
-    header("Location: /");
+$product_id = $_GET['product_id'] ?? '';
+$product = ctype_digit((string) $product_id) ? $query->getProduct((int) $product_id) : null;
+if (!$product) {
+    header("Location: ./");
     exit;
 }
 
-$product = $query->getProduct($product_id);
+$product_id = (int) $product_id;
 ?>
 
 <!DOCTYPE html>
@@ -39,7 +40,7 @@ $product = $query->getProduct($product_id);
                         <div class="product__details__pic__item">
                             <?php
                             $arr = $query->getProductImageID($product_id);
-                            echo '<img " class="product__details__pic__item--large" src="' . "../src/images/products/" . $query->getProductImage($arr[0]) . '" alt="">';
+                            echo '<img class="product__details__pic__item--large" src="' . "../src/images/products/" . $query->getProductImage($arr[0] ?? 0) . '" alt="">';
                             ?>
                         </div>
                         <div class="product__details__pic__slider owl-carousel">
@@ -69,10 +70,10 @@ $product = $query->getProduct($product_id);
                             <span style="white-space: pre-wrap;"><?= $product['description']; ?></span>
                         </p>
 
-                        <a href="/" class="primary-btn">Back to Products</a>
+                        <a href="./" class="primary-btn">Back to Products</a>
                         <ul>
                             <li><b>Category</b>
-                                <span><? echo $query->select('categories', 'category_name', 'WHERE id=' . $product['category_id'])[0]['category_name'] ?></span>
+                                <span><?php echo $query->select('categories', 'category_name', 'WHERE id=' . (int) $product['category_id'])[0]['category_name'] ?? '' ?></span>
                             </li>
                             <li><b>Rating</b> <span><?php echo $product['rating']; ?></span></li>
                             <li><b>Quantity</b> <span><?php echo $product['quantity']; ?></span></li>
@@ -86,7 +87,8 @@ $product = $query->getProduct($product_id);
         </div>
     </section>
 
-    <?php include '../includes/footer.php'; ?>
+    <?php $basePath = '../';
+    include '../includes/footer.php'; ?>
 
     <script src="../src/js/jquery-3.3.1.min.js"></script>
     <script src="../src/js/bootstrap.min.js"></script>

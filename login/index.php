@@ -10,41 +10,10 @@ if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
         exit;
     } else if ($_SESSION['role'] == 'seller') {
         header("Location: ../seller/");
+        exit;
     } else {
         header("Location: ../");
         exit;
-    }
-}
-
-if (isset($_COOKIE['username']) && isset($_COOKIE['session_token'])) {
-
-    if (session_id() !== $_COOKIE['session_token']) {
-        session_write_close();
-        session_id($_COOKIE['session_token']);
-        session_start();
-    }
-
-    $username = $_COOKIE['username'];
-
-    $result = $query->select('accounts', 'id, role', "WHERE username = '$username'");
- 
-    if (!empty($result)) {
-        $user = $result[0];
-
-        $_SESSION['loggedin'] = true;
-        $_SESSION['username'] = $_COOKIE['username'];
-        $_SESSION['id'] = $user['id'];
-        $_SESSION['role'] = $user['role'];
-
-        if ($user['role'] == 'admin') {
-            header("Location: ../admin/");
-            exit;
-        } else if ($user['role'] == 'seller') {
-            header("Location: ../seller/");
-        } else {
-            header("Location: ../");
-            exit;
-        }
     }
 }
 
@@ -59,7 +28,7 @@ if (isset($_POST['submit'])) {
         $user = $query->authenticate($username, $password, 'accounts');
 
         if ($user) {
-
+            session_regenerate_id(true);
             $_SESSION['loggedin'] = true;
             $_SESSION['id'] = isset($user[0]['id']) ? $user[0]['id'] : null;
             $_SESSION['name'] = isset($user[0]['name']) ? $user[0]['name'] : null;
@@ -68,14 +37,12 @@ if (isset($_POST['submit'])) {
             $_SESSION['username'] = isset($user[0]['username']) ? $user[0]['username'] : null;
             $_SESSION['role'] = isset($user[0]['role']) ? $user[0]['role'] : 'user';
 
-            setcookie('username', $username, time() + (86400 * 30), "/", "", true, true);
-            setcookie('session_token',  session_id(), time() + (86400 * 30), "/", "", true, true);
-
             if ($user[0]['role'] == 'admin') {
                 header("Location: ../admin/");
                 exit;
             } else if ($user[0]['role'] == 'seller') {
                 header("Location: ../seller/");
+                exit;
             } else {
                 header("Location: ../");
                 exit;
@@ -118,7 +85,7 @@ if (isset($_POST['submit'])) {
         <h1>Login</h1>
         <form method="post" action="">
             <div class="form-group">
-                <label for="username">Username or Email</label>
+                <label for="username">Username</label>
                 <input type="text" id="username" name="username" required maxlength="255">
                 <p class="error-message" id="username-error"></p>
             </div>

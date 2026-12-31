@@ -96,7 +96,7 @@
                                         $price_current = $product['price_current'];
                                         $price_old = $product['price_old'];
                                         $product_id = $product['id'];
-                                        $image = $query->select('product_images', 'image_url', "where product_id = '$product_id'")[0]['image_url'];
+                                        $image = $query->select('product_images', 'image_url', "where product_id = " . (int) $product_id)[0]['image_url'] ?? '';
                                         ?>
 
                                         <div class="col-lg-4">
@@ -142,7 +142,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4">
                                 <div class="filter__found">
-                                    <h6><span>16</span> Products found</h6>
+                                    <h6><span><?= (int) $query->executeQuery("SELECT COUNT(*) FROM products")->fetch_row()[0]; ?></span> Products found</h6>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-3">
@@ -162,7 +162,7 @@
                             $price_current = $product['price_current'];
                             $price_old = $product['price_old'];
                             $product_id = $product['id'];
-                            $image = $query->select('product_images', 'image_url', "where product_id = '$product_id'")[0]['image_url'];
+                            $image = $query->select('product_images', 'image_url', "where product_id = " . (int) $product_id)[0]['image_url'] ?? '';
                             ?>
 
                             <div class="col-lg-4">

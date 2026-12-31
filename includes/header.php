@@ -8,7 +8,7 @@ $total_price = array_reduce($cartItems, function ($total, $item) {
 function countTable($table)
 {
     global $query;
-    $userId = $_SESSION['id'];
+    $userId = (int) $_SESSION['id'];
     $result = $query->executeQuery("SELECT COUNT(*) AS total_elements FROM $table WHERE user_id = $userId");
     $row = $result->fetch_assoc();
     return $row['total_elements'];

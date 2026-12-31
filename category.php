@@ -1,12 +1,17 @@
 <?php include 'check.php';
 
-$category_id = $query->validate($_GET['category']);
-$product_id = $query->select('products', 'id', 'where category_id = ' . $category_id);
-if (!is_numeric($category_id) or !$product_id) {
+$category_id = $_GET['category'] ?? '';
+if (!ctype_digit((string) $category_id)) {
     header("Location: ./");
     exit;
 }
-$name = $query->select('categories', 'category_name', "where id = '$category_id'")[0]['category_name'];
+$category_id = (int) $category_id;
+$product_id = $query->select('products', 'id', 'where category_id = ' . $category_id);
+if (!$product_id) {
+    header("Location: ./");
+    exit;
+}
+$name = $query->select('categories', 'category_name', "where id = $category_id")[0]['category_name'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -62,7 +67,7 @@ $name = $query->select('categories', 'category_name', "where id = '$category_id'
                     $price_current = $product['price_current'];
                     $price_old = $product['price_old'];
                     $product_id = $product['id'];
-                    $image = $query->select('product_images', 'image_url', "where product_id = '$product_id'")[0]['image_url'];
+                    $image = $query->select('product_images', 'image_url', "where product_id = " . (int) $product_id)[0]['image_url'] ?? '';
                 ?>
                     <div class="col-lg-3 col-md-4 col-sm-6">
                         <div class="product__discount__item">
