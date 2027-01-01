@@ -195,7 +195,7 @@ This project is released under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
+💬 I love meeting new people and talking about tech, business and creative ideas. You can reach me on any of these platforms:
 
 <div align="center">
 
